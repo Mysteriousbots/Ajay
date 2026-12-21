@@ -1,0 +1,1050 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050307">
+  <title>❤️‍🔥🇦🅙𝚫𝐘™[🇮🇳]🂫꯭⃯𓅆𓆃</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #050307;
+      --crimson: #ef4444;
+      --crimson-deep: #dc2626;
+      --gold: #fbbf24;
+      --amber: #f59e0b;
+      --glass-bg: rgba(16, 8, 12, 0.62);
+      --glass-border: rgba(251, 191, 36, 0.16);
+      --text-main: #fffbeb;
+      --text-muted: #d6c7bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Poppins', 'Noto Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============ MULTI-LAYERED BACKGROUND ============ */
+    /* Subtle heavily blurred photo backdrop with slow breathing scale */
+    .bg-ambient-photo {
+      position: fixed;
+      inset: -40px;
+      z-index: 0;
+      background-image: url('https://PurviBox.vercel.app/1797772211407.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.16;
+      filter: blur(28px) saturate(1.25) contrast(1.15);
+      pointer-events: none;
+      animation: breatheBg 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes breatheBg {
+      0% { transform: scale(1.04); }
+      100% { transform: scale(1.14); }
+    }
+
+    /* Radial crimson & warm gold glows */
+    .bg-glows {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(220, 38, 38, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(245, 158, 11, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(239, 68, 68, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, transparent 25%, rgba(5, 3, 7, 0.82) 100%);
+    }
+
+    /* Faint vertical neon grid lines */
+    .vlines {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(251, 191, 36, 0.032) 0 1px,
+        transparent 1px 42px
+      );
+    }
+
+    /* Interactive particle network & falling light trails canvas */
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ============ SPLASH SCREEN ("CLICK ME") ============ */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background:
+        radial-gradient(circle at center, rgba(220, 38, 38, 0.22) 0%, rgba(245, 158, 11, 0.08) 38%, rgba(5, 3, 7, 0.96) 72%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.8s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #splash .vl {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(251, 191, 36, 0.04) 0 1px,
+        transparent 1px 42px
+      );
+    }
+
+    .splash-name {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(1.3rem, 5.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: center;
+      color: var(--text-main);
+      text-shadow:
+        0 0 16px rgba(251, 191, 36, 0.55),
+        0 0 32px rgba(239, 68, 68, 0.65);
+      word-break: break-word;
+    }
+
+    .splash-hint {
+      position: relative;
+      z-index: 2;
+      font-size: 0.72rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(251, 191, 36, 0.75);
+    }
+
+    /* Base glowing button */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(251, 191, 36, 0.28);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover,
+    .btn:active {
+      transform: translateY(-2px) scale(1.04);
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.5), inset 0 0 12px rgba(239, 68, 68, 0.25);
+    }
+
+    #clickme {
+      position: relative;
+      z-index: 2;
+      padding: 15px 46px;
+      font-size: 1rem;
+      letter-spacing: 2.4px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#12060a, #12060a) padding-box,
+        linear-gradient(135deg, var(--crimson), var(--amber), var(--gold), var(--crimson)) border-box;
+      background-size: 200% 200%;
+      animation: goldCrimsonPulse 2.2s ease-in-out infinite, gradientShift 4s linear infinite;
+    }
+
+    @keyframes goldCrimsonPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.5), 0 0 36px rgba(251, 191, 36, 0.28);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(239, 68, 68, 0.85), 0 0 56px rgba(251, 191, 36, 0.58);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ============ STICKY GLASS HEADER ============ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      background: rgba(10, 5, 8, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-decoration: none;
+      color: var(--text-main);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.5), 0 0 22px rgba(239, 68, 68, 0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 55%;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    nav .btn {
+      padding: 7px 15px;
+      font-size: 0.74rem;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* ============ MAIN CONTENT & STAGGERED REVEAL ============ */
+    #app {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #app.show .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #app.show .r1 { transition-delay: 0.08s; }
+    #app.show .r2 { transition-delay: 0.20s; }
+    #app.show .r3 { transition-delay: 0.32s; }
+    #app.show .r4 { transition-delay: 0.44s; }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 36px 18px 34px;
+      text-align: center;
+      flex: 1;
+    }
+
+    /* ============ FLOATING ROUNDED-SQUARE AVATAR ============ */
+    .avatar-wrap {
+      position: relative;
+      width: min(56vw, 212px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      animation: floatAvatar 5s ease-in-out infinite;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 4px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow:
+        0 0 28px rgba(239, 68, 68, 0.55),
+        0 0 60px rgba(251, 191, 36, 0.32);
+    }
+
+    /* Animated spinning Crimson-Gold-Amber gradient border */
+    .avatar-ring::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--crimson),
+        var(--amber),
+        var(--gold),
+        var(--crimson-deep),
+        var(--gold),
+        var(--crimson)
+      );
+      animation: spinBorder 4.5s linear infinite;
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #12080a;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .avatar-ring:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Glowing ONLINE Pill Badge */
+    .online-badge {
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(12, 6, 8, 0.94);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #86efac;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65), 0 0 12px rgba(34, 197, 94, 0.32);
+      white-space: nowrap;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: dotPulse 1.7s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.82); }
+    }
+
+    /* ============ FROSTED GLASS PROFILE CARD ============ */
+    .card-scene {
+      margin-top: 34px;
+      perspective: 1100px;
+    }
+
+    .card {
+      position: relative;
+      padding: 32px 24px 30px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-top: 2px solid transparent;
+      background-image:
+        linear-gradient(var(--glass-bg), var(--glass-bg)),
+        linear-gradient(90deg, var(--crimson), var(--gold), var(--amber), var(--crimson));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(239, 68, 68, 0.14),
+        inset 0 1px 0 rgba(251, 191, 36, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .hi {
+      font-size: clamp(1.22rem, 4.8vw, 1.52rem);
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--text-main);
+      text-shadow:
+        0 0 14px rgba(251, 191, 36, 0.45),
+        0 0 28px rgba(239, 68, 68, 0.42);
+      word-break: break-word;
+    }
+
+    .role {
+      margin-top: 8px;
+      font-size: 1.04rem;
+      font-weight: 600;
+      min-height: 1.7em;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background: var(--gold);
+      margin-left: 4px;
+      vertical-align: -2px;
+      box-shadow: 0 0 10px var(--gold);
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .bio {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    /* ============ MINI MUSIC BAR ============ */
+    .music-bar {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.15);
+      text-align: left;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .music-bar.playing {
+      border-color: rgba(251, 191, 36, 0.48);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.22);
+    }
+
+    .music-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .music-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .music-bar.playing .music-status {
+      color: var(--gold);
+    }
+
+    /* 5-bar gold-crimson equalizer */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 3px;
+      height: 4px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--amber) 50%, var(--crimson) 100%);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.65);
+    }
+
+    .music-bar.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.60s ease-in-out infinite 0.00s; }
+    .music-bar.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.50s ease-in-out infinite 0.14s; }
+    .music-bar.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.72s ease-in-out infinite 0.24s; }
+    .music-bar.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.56s ease-in-out infinite 0.10s; }
+    .music-bar.playing .eq-bars span:nth-child(5) { animation: eqBounce 0.66s ease-in-out infinite 0.20s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    .music-time {
+      font-size: 0.72rem;
+      color: rgba(214, 199, 188, 0.8);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      padding: 5px 0 2px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--crimson), var(--amber), var(--gold));
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+      transition: width 0.12s linear;
+    }
+
+    /* Subtle glowing gold-crimson horizontal divider */
+    .divider {
+      margin: 26px auto 28px;
+      height: 1px;
+      width: 86%;
+      background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.65) 35%, rgba(251, 191, 36, 0.65) 65%, transparent 100%);
+    }
+
+    /* ============ CIRCULAR NEON-GLASS ACTION BUTTONS ============ */
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 42px;
+    }
+
+    .ic {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      background: none;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .ic:hover {
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .ic .circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(251, 191, 36, 0.26);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: all 0.28s ease;
+    }
+
+    .ic svg {
+      width: 28px;
+      height: 28px;
+      fill: #fffbeb;
+      transition: transform 0.25s ease;
+    }
+
+    #tg:hover .circle,
+    #tg:active .circle {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.65), 0 0 16px rgba(251, 191, 36, 0.4);
+    }
+
+    #snd:hover .circle,
+    #snd.active .circle {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(251, 191, 36, 0.18));
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.65), 0 0 18px rgba(251, 191, 36, 0.45);
+    }
+
+    #snd.active .circle {
+      animation: soundPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes soundPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.55), 0 0 14px rgba(251, 191, 36, 0.35); }
+      50% { box-shadow: 0 0 32px rgba(239, 68, 68, 0.85), 0 0 24px rgba(251, 191, 36, 0.65); }
+    }
+
+    .ic:hover svg {
+      transform: scale(1.12);
+    }
+
+    /* ============ MINIMAL FOOTER ============ */
+    footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      color: rgba(214, 199, 188, 0.72);
+      font-size: 0.78rem;
+      padding: 6px 16px 32px;
+      line-height: 1.7;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 420px) {
+      header { padding: 12px 14px; }
+      .logo { font-size: 0.9rem; }
+      nav .btn { padding: 7px 11px; font-size: 0.68rem; }
+      .card { padding: 26px 16px 24px; }
+      .ic .circle { width: 64px; height: 64px; }
+      .icons { gap: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Multi-Layered Royal Crimson & Gold Background -->
+  <div class="bg-ambient-photo" aria-hidden="true"></div>
+  <div class="bg-glows" aria-hidden="true"></div>
+  <div class="vlines" aria-hidden="true"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Splash Screen Overlay -->
+  <div id="splash">
+    <div class="vl"></div>
+    <div class="splash-name">❤️‍🔥🇦🅙𝚫𝐘™[🇮🇳]🂫꯭⃯𓅆𓆃</div>
+    <button id="clickme" class="btn" type="button">CLICK ME</button>
+    <span class="splash-hint">TAP TO ENTER</span>
+  </div>
+
+  <!-- Main App -->
+  <div id="app">
+    <header class="reveal r1">
+      <a class="logo" id="logo" href="#">❤️‍🔥🇦🅙𝚫𝐘™[🇮🇳]🂫꯭⃯𓅆𓆃</a>
+      <nav>
+        <a class="btn" id="homeBtn" href="#">Home</a>
+        <a class="btn" id="headerTg" href="tg://user?id=7120247866">Telegram</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Floating Rounded-Square Avatar with Spinning Crimson-Gold Ring -->
+      <div class="avatar-wrap reveal r2">
+        <div class="avatar-ring">
+          <div class="avatar">
+            <img
+              src="https://PurviBox.vercel.app/1797772211407.jpg"
+              alt="❤️‍🔥🇦🅙𝚫𝐘™[🇮🇳]🂫꯭⃯𓅆𓆃"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x400/12080a/fbbf24?text=AJAY';"
+            >
+          </div>
+        </div>
+        <div class="online-badge"><span class="online-dot"></span>ONLINE</div>
+      </div>
+
+      <!-- Frosted Glass Profile Card -->
+      <div class="card-scene reveal r3">
+        <section class="card" id="tiltCard">
+          <h1 class="hi">Hi, I'm ❤️‍🔥🇦🅙𝚫𝐘™[🇮🇳]🂫꯭⃯𓅆𓆃</h1>
+          <div class="role"><span id="typed"></span><span class="cursor"></span></div>
+          <p class="bio">
+            Living life on my own terms — loud music, real vibes, and zero limits. Connected to my roots, built different.
+          </p>
+
+          <!-- Sleek Mini Music Bar -->
+          <div class="music-bar" id="musicBar">
+            <div class="music-top">
+              <div class="music-status">
+                <div class="eq-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="eqText">PAUSED</span>
+              </div>
+              <div class="music-time" id="timeDisplay">0:00 / 0:00</div>
+            </div>
+            <div class="progress-wrap" id="progressWrap" role="slider" aria-label="Seek audio">
+              <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Circular Neon-Glass Action Buttons (Telegram & Sound Only) -->
+          <div class="icons">
+            <a class="ic" id="tg" href="tg://user?id=7120247866">
+              <span class="circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.9 3.4 2.6 10.9c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23 4.8c.3-1.3-.5-1.9-1.1-1.4ZM8.4 13.4 18.9 6.8c.5-.3.9-.1.6.2l-8.7 7.8-.3 3.7-1.9-5.1Z"/>
+                </svg>
+              </span>
+              Telegram
+            </a>
+
+            <button class="ic" id="snd" type="button">
+              <span class="circle">
+                <svg id="sndIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+              </span>
+              Sound
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="reveal r4">© 2026 ❤️‍🔥🇦🅙𝚫𝐘™[🇮🇳]🂫꯭⃯𓅆𓆃 • All Rights Reserved.</footer>
+  </div>
+
+  <!-- Full Background Audio Track -->
+  <audio id="song" src="https://PurviBox.vercel.app/1797772495803.mp3" loop preload="auto"></audio>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    /* ---- Smooth Scroll to Top for Home & Logo ---- */
+    ['homeBtn', 'logo'].forEach(id => {
+      $(id).addEventListener('click', e => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* ---- Emoji-Safe Typing Role Animation ---- */
+    (function () {
+      const el = $('typed');
+      const seq = [
+        "❤️‍🔥 🇦🅙𝚫𝐘™ [🇮🇳]",
+        "Desi Swag 🔥",
+        "Bhojpuri Vibe 🎶",
+        "King Mindset 👑",
+        "Unstoppable ⚡"
+      ];
+      let i = 0, j = 0, del = false;
+
+      function tick() {
+        const chars = Array.from(seq[i]);
+        if (!del) {
+          j++;
+          el.textContent = chars.slice(0, j).join('');
+          if (j === chars.length) {
+            del = true;
+            return setTimeout(tick, i === 0 ? 1600 : 1350);
+          }
+          return setTimeout(tick, 88);
+        } else {
+          j--;
+          el.textContent = chars.slice(0, j).join('');
+          if (j === 0) {
+            del = false;
+            i = (i + 1) % seq.length;
+            return setTimeout(tick, 320);
+          }
+          return setTimeout(tick, 42);
+        }
+      }
+
+      el.textContent = '';
+      setTimeout(tick, 550);
+    })();
+
+    /* ---- Subtle 3D Hover Tilt on Desktop ---- */
+    (function () {
+      const card = $('tiltCard');
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateX(${(-y * 6.5).toFixed(2)}deg) rotateY(${(x * 6.5).toFixed(2)}deg)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    })();
+
+    /* ---- Interactive Crimson & Gold Particle Network + Falling Light Trails ---- */
+    (function () {
+      const canvas = $('bg');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, pts = [], trails = [];
+      const mouse = { x: -999, y: -999 };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.round(Math.min(95, Math.max(36, (W * H) / 11000)));
+        pts = [];
+        for (let k = 0; k < count; k++) {
+          pts.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.38,
+            vy: (Math.random() - 0.5) * 0.38,
+            r: Math.random() * 2 + 0.75,
+            gold: Math.random() > 0.48
+          });
+        }
+
+        trails = [];
+        for (let k = 0; k < 8; k++) {
+          trails.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            l: 85 + Math.random() * 170,
+            v: 0.7 + Math.random() * 1.3,
+            gold: Math.random() > 0.5
+          });
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', e => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('pointerleave', () => {
+        mouse.x = mouse.y = -999;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Smooth falling glowing gold/crimson light trails
+        for (const t of trails) {
+          t.y += t.v;
+          if (t.y - t.l > H) {
+            t.y = -10;
+            t.x = Math.random() * W;
+          }
+          const g = ctx.createLinearGradient(0, t.y - t.l, 0, t.y);
+          g.addColorStop(0, 'rgba(0,0,0,0)');
+          g.addColorStop(1, t.gold ? 'rgba(251, 191, 36, 0.45)' : 'rgba(239, 68, 68, 0.45)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(t.x, t.y - t.l);
+          ctx.lineTo(t.x, t.y);
+          ctx.stroke();
+        }
+
+        // Connected crimson & gold particles
+        const maxDist = 125;
+        for (let a = 0; a < pts.length; a++) {
+          const p = pts[a];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+
+          for (let b = a + 1; b < pts.length; b++) {
+            const q = pts[b];
+            const d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < maxDist) {
+              const alpha = 0.34 * (1 - d / maxDist);
+              ctx.strokeStyle = p.gold
+                ? `rgba(251, 191, 36, ${alpha})`
+                : `rgba(239, 68, 68, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          // Mouse/touch attraction lines
+          const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (md < 160) {
+            ctx.strokeStyle = `rgba(251, 191, 36, ${0.55 * (1 - md / 160)})`;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = p.gold ? 'rgba(251, 191, 36, 0.88)' : 'rgba(239, 68, 68, 0.88)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('load', () => {
+        resize();
+        draw();
+      });
+      resize();
+    })();
+
+    /* ---- Audio & Mini Music Bar Controls ---- */
+    const song = $('song');
+    const sndBtn = $('snd');
+    const sndIcon = $('sndIcon');
+    const musicBar = $('musicBar');
+    const eqText = $('eqText');
+    const progressWrap = $('progressWrap');
+    const progressBar = $('progressBar');
+    const timeDisplay = $('timeDisplay');
+
+    const ICON_ON = '<path d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/>';
+    const ICON_OFF = '<path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5V12ZM19 12a7 7 0 0 1-.8 3.2l1.5 1.5A9 9 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1A7 7 0 0 1 19 12ZM4.3 3 3 4.3 7.7 9H3v6h4l5 4v-6.7l4.2 4.2c-.7.5-1.4.9-2.2 1.1v2.1a9 9 0 0 0 3.5-1.7l2.2 2.2 1.3-1.3L4.3 3ZM12 5 9.9 7.1 12 9.2V5Z"/>';
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function syncAudioUI() {
+      const playing = !song.paused && !song.muted;
+      sndIcon.innerHTML = playing ? ICON_ON : ICON_OFF;
+      musicBar.classList.toggle('playing', playing);
+      sndBtn.classList.toggle('active', playing);
+      eqText.textContent = playing ? 'NOW PLAYING' : 'PAUSED';
+    }
+
+    function updateProgress() {
+      const dur = isFinite(song.duration) ? song.duration : 0;
+      const cur = song.currentTime || 0;
+      const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+      progressBar.style.width = pct + '%';
+      timeDisplay.textContent = formatTime(cur) + ' / ' + formatTime(dur);
+    }
+
+    song.addEventListener('loadedmetadata', updateProgress);
+    song.addEventListener('timeupdate', updateProgress);
+    song.addEventListener('play', syncAudioUI);
+    song.addEventListener('pause', syncAudioUI);
+
+    function seekFromPointer(clientX) {
+      if (!isFinite(song.duration) || song.duration <= 0) return;
+      const rect = progressWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      song.currentTime = ratio * song.duration;
+      updateProgress();
+    }
+
+    let seeking = false;
+    progressWrap.addEventListener('pointerdown', e => {
+      seeking = true;
+      progressWrap.setPointerCapture(e.pointerId);
+      seekFromPointer(e.clientX);
+    });
+    progressWrap.addEventListener('pointermove', e => {
+      if (seeking) seekFromPointer(e.clientX);
+    });
+    progressWrap.addEventListener('pointerup', e => {
+      if (seeking) {
+        seeking = false;
+        progressWrap.releasePointerCapture(e.pointerId);
+      }
+    });
+
+    syncAudioUI();
+
+    sndBtn.addEventListener('click', () => {
+      if (song.paused) {
+        song.muted = false;
+        song.volume = 0.85;
+        song.play().then(syncAudioUI).catch(syncAudioUI);
+      } else {
+        song.pause();
+        syncAudioUI();
+      }
+    });
+
+    $('clickme').addEventListener('click', () => {
+      $('splash').classList.add('hide');
+      $('app').classList.add('show');
+      song.currentTime = 0;
+      song.volume = 0.85;
+      song.play().then(syncAudioUI).catch(syncAudioUI);
+    });
+  </script>
+</body>
+</html>
+```
